@@ -214,3 +214,5 @@ Código fuente de la versión 2.0.7, tal y como se liberó el código fuente en 
  git push --set-upstream origin original-2.0.7
 
 ```
+
+[[imagenes/Pantallazo001.png]]

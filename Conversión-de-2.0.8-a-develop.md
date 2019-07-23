@@ -89,6 +89,14 @@ mvn org.jacoco:jacoco-maven-plugin:prepare-agent \
 * Publicar la rama:
 
 ```
+ # Añadir todos los ficheros que hemos cambiado,
+ git add fuentes README.md  pom.xml  LICENSE
 
+ # Commitear los cambios
+ git commit -m "Conversión de 2.0.8.3 a develop
+Se retoca la versión original 2.0.8.3 para poder iterar con los procesos de integración contínua de la CARM"
+
+ # Publicar la rama en el Fork remoto 
+ git push --set-upstream origin develop
 ```
 

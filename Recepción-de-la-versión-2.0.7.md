@@ -1,6 +1,4 @@
 
-# Rama para la versión 2.0.7
-
 Este documento describe la secuencia de pasos realizados para subir los fuentes de la versión 2.0.7 de Inside, de acuerdo al [protocolo de recepción de proyectos del estado](https://github.com/carm-es/csvstorage/wiki/Recepci%C3%B3n-de-proyectos-del-Estado).
 
 El primer paso, consistirá en descargar los fuentes de la versión 2.0.7 de Inside desde [la web de CTT](https://administracionelectronica.gob.es/ctt/inside/descargas), a nuestro equipo: ```~/Descargas/inside-src-2-0-7.zip```

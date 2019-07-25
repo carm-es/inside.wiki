@@ -112,7 +112,7 @@ Repasando la [lista de commits aplicados sobre la versión 2.0.7](https://github
 
 * [b6e4abee3f4384d143893b57c6712ecfcd4b42da](https://github.com/carm-es/inside/commit/b6e4abee3f4384d143893b57c6712ecfcd4b42da): **Falsear fallo autenticación cl@ve con NIF estático**
 
-* [38bffaa0ddbc3c731269890a9007cda896b8a1b4](https://github.com/carm-es/inside/commit/38bffaa0ddbc3c731269890a9007cda896b8a1b4): Cambios en el ```pom.xml```
+* ~~[38bffaa0ddbc3c731269890a9007cda896b8a1b4](https://github.com/carm-es/inside/commit/38bffaa0ddbc3c731269890a9007cda896b8a1b4): Cambios en el ```pom.xml```~~... mejor lo dejamos en el lugar original, así evtiamos tener que diferenciar las tareas de despliegue y minimizamos los cambios sobre el original: El WAR que se genera (ya de sea de las ramas nuestras o de las originales) se dejan en el mismo sitio en Nexus.
 
 * [482332e022ef60c701bf1dc3392e5b9dfd06e769](https://github.com/carm-es/inside/commit/482332e022ef60c701bf1dc3392e5b9dfd06e769): **Activación/desactivación de servicio de validación ENI**
 
@@ -161,7 +161,7 @@ Para añadirlos usaremos el siguiente formato de mensajes...
 
 ```
 git commit -m "Re-aplico el parche 58dd10a
-Aplicamos el pache https://github.com/carm-es/inside/commit/58dd10ac0510338448106407707ca5a811884720 sobre los fuentes originales"
+Aplicamos el parche https://github.com/carm-es/inside/commit/58dd10ac0510338448106407707ca5a811884720 sobre los fuentes originales"
 
 ``` 
 

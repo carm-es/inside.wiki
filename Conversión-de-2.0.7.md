@@ -30,6 +30,46 @@ git checkout -b carm-2.0.7
 
 * Modificar el ```pom.xml``` de la raíz del proyecto, para añadir la configuración de ```scm``` y plugins para el parseo de fuentes, inspirándonos en [el ```pom.xml``` de csvstorage](https://github.com/carm-es/csvstorage/blob/master/pom.xml).
 
+* Modificar el `pom.xml` de *inside-mvn-base* para evitar problema en Eclipse, tras añadir el plugin para el pre-commit hook de git al `pom.xml` de la raíz del proyecto, que provoca el error en el IDE: *Plugin execution not covered by lifecycle configuration: io.github.phillipuniverse:githook-maven-plugin:1.0.4:install (execution: default, phase: initialize)*. Se soluciona añadiendo:
+    ```
+      ...
+    <build>
+      ...
+      <pluginManagement>
+        <plugins>
+           <!-- This plugin's configuration is used to store Eclipse
+                m2e settings only. It has no influence on the Maven build itself. -->
+	       <plugin>
+	         <groupId>org.eclipse.m2e</groupId>
+	         <artifactId>lifecycle-mapping</artifactId>
+	         <version>1.0.0</version>
+	         <configuration>
+	           <lifecycleMappingMetadata>
+	             <pluginExecutions>
+	               <pluginExecution>
+		             <pluginExecutionFilter>
+		               <groupId>io.github.phillipuniverse</groupId>
+		               <artifactId>githook-maven-plugin</artifactId>
+		               <versionRange>[1.0.4,)</versionRange>
+		               <goals>
+		                 <goal>install</goal>
+		               </goals>
+	                 </pluginExecutionFilter>
+		             <action>
+		               <ignore />
+		             </action>
+	               </pluginExecution>
+	             </pluginExecutions>
+	           </lifecycleMappingMetadata>
+	         </configuration>
+	       </plugin>
+        </plugins>
+       </pluginManagement>
+    ...
+    </build>
+    ...
+    ```
+
 * Descargar la hoja de estilo de código de Google:
 
 ```
@@ -141,6 +181,9 @@ Repasando la [lista de commits aplicados sobre la versión 2.0.7](https://github
 
 * [cf5b854ef98f0691991cc27fcfcd59e099715481](https://github.com/carm-es/inside/commit/cf5b854ef98f0691991cc27fcfcd59e099715481): **Closes #17**
 
+* [c5a7a141acd0eb666e80fc5cdb853c2b3340671a](https://github.com/carm-es/inside/commit/c5a7a141acd0eb666e80fc5cdb853c2b3340671a): **Añadida dependencia log4j-extras para compresión con rotado**
+
+* [beda87bd17dd7ca94cc3e7034a1579b34758a57b](https://github.com/carm-es/inside/commit/beda87bd17dd7ca94cc3e7034a1579b34758a57b): **CXF Logging: ajustes para que no trunque mensajes largos**
 
 Los siguientes commits, simplemente añaden el directorio ```resources_2-0-7-x``` y lo actualizan: La idea, sería fusionarlos en un único commit:
 

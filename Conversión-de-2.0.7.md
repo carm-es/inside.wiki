@@ -30,7 +30,7 @@ git checkout -b carm-2.0.7
 
 * Modificar el ```pom.xml``` de la raíz del proyecto, para añadir la configuración de ```scm``` y plugins para el parseo de fuentes, inspirándonos en [el ```pom.xml``` de csvstorage](https://github.com/carm-es/csvstorage/blob/master/pom.xml).
 
-* Modificar el `pom.xml` de *inside-mvn-base* para evitar problema en Eclipse, tras añadir el plugin para el pre-commit hook de git al `pom.xml` de la raíz del proyecto, que provoca el error en el IDE: *Plugin execution not covered by lifecycle configuration: io.github.phillipuniverse:githook-maven-plugin:1.0.4:install (execution: default, phase: initialize)*. Se soluciona añadiendo:
+* Ampliar el `pom.xml` de la raíz del proyecto para evitar problema en Eclipse, tras añadir el plugin para el pre-commit hook de git al mismo, que provoca el error en el IDE: *Plugin execution not covered by lifecycle configuration: io.github.phillipuniverse:githook-maven-plugin:1.0.4:install (execution: default, phase: initialize)*. Se soluciona añadiendo:
     ```
       ...
     <build>

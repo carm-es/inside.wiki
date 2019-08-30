@@ -36,6 +36,56 @@ git checkout -b develop
 
 * Modificar el ```pom.xml``` de la raíz del proyecto, para añadir la configuración de ```scm``` y plugins para el parseo de fuentes, inspirándonos en [el ```pom.xml``` de csvstorage](https://github.com/carm-es/csvstorage/blob/master/pom.xml).
 
+* Ampliar el `pom.xml` de la raíz del proyecto para evitar problema en Eclipse, tras añadir el plugin para el pre-commit hook de git al mismo, que provoca el error en el IDE: *Plugin execution not covered by lifecycle configuration: io.github.phillipuniverse:githook-maven-plugin:1.0.4:install (execution: default, phase: initialize)*. Se soluciona añadiendo:
+    ```
+      ...
+    <build>
+      ...
+      <pluginManagement>
+        <plugins>
+           <!-- This plugin's configuration is used to store Eclipse
+                m2e settings only. It has no influence on the Maven build itself. -->
+	       <plugin>
+	         <groupId>org.eclipse.m2e</groupId>
+	         <artifactId>lifecycle-mapping</artifactId>
+	         <version>1.0.0</version>
+	         <configuration>
+	           <lifecycleMappingMetadata>
+	             <pluginExecutions>
+	               <pluginExecution>
+		             <pluginExecutionFilter>
+		               <groupId>io.github.phillipuniverse</groupId>
+		               <artifactId>githook-maven-plugin</artifactId>
+		               <versionRange>[1.0.4,)</versionRange>
+		               <goals>
+		                 <goal>install</goal>
+		               </goals>
+	                 </pluginExecutionFilter>
+		             <action>
+		               <ignore />
+		             </action>
+	               </pluginExecution>
+	             </pluginExecutions>
+	           </lifecycleMappingMetadata>
+	         </configuration>
+	       </plugin>
+        </plugins>
+       </pluginManagement>
+    ...
+    </build>
+    ...
+    ```
+* Corrección de ficheros XML que vienen mal declarados (en el código original se ha insertado el texto de la licencia por encima del prólogo). Para corregir esto, nos situamos en el directorio *fuentes* para ejecutar los siguientes comandos que trasladen la declaración XML al principio de cada fichero afectado:
+   ```
+   grep -RPzli '(?s)^<!-- Copyright.*<\?xml version="1.0" encoding="UTF-8" standalone="yes"' | grep -v '/target/' |  xargs -I '{}' sed -i 's/<?xml version="1.0" encoding="[Uu][Tt][Ff]-8" standalone="yes"?>\r//g; 1i\<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' ./{}'
+
+   grep -RPzli '(?s)^<!-- Copyright.*<\?xml version="1.0" encoding="UTF-8"\?' | grep -v '/target/' |  xargs -I '{}' sed -i 's/<?xml version="1.0" encoding="[Uu][Tt][Ff]-8"?>\r//g; 1i\<?xml version="1.0" encoding="UTF-8"?>' ./{}
+
+   grep -RPzli '(?s)^<!-- Copyright.*<\?xml version="1.0"\?' | grep -v '/target/' |  xargs -I '{}' sed -i 's/<?xml version="1.0"?>\r//g; 1i\<?xml version="1.0"?>' ./{}
+   ```
+
+
+
 * Descargar la hoja de estilo de código de Google:
 
 ```
